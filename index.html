@@ -1,0 +1,2133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Práctica Examen de Inglés | Josbrevar07</title>
+    <!-- Font Awesome 6 para iconos reales de redes sociales -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --secondary: #0f172a;
+        --accent: #f59e0b;
+        --success: #10b981;
+        --success-bg: #ecfdf5;
+        --danger: #ef4444;
+        --danger-bg: #fef2f2;
+        --bg: #f1f5f9;
+        --card: #ffffff;
+        --text: #1e293b;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --radius: 16px;
+        --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        padding-bottom: 40px;
+      }
+
+      /* Barra superior fija de puntaje y progreso */
+      .hud-bar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(8px);
+        color: #fff;
+        padding: 10px 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .hud-inner {
+        max-width: 1050px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .hud-title {
+        font-weight: 700;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .hud-stats {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .stat-pill {
+        background: rgba(255, 255, 255, 0.12);
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .stat-pill.gold {
+        color: #fbbf24;
+      }
+      .stat-pill.green {
+        color: #34d399;
+      }
+
+      /* Encabezado Principal */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          #1e3a8a 0%,
+          #2563eb 55%,
+          #0ea5e9 100%
+        );
+        color: #fff;
+        padding: 32px 20px 44px;
+        text-align: center;
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.18);
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        letter-spacing: 0.3px;
+      }
+
+      .hero h1 {
+        font-size: clamp(1.5rem, 4vw, 2.25rem);
+        margin-bottom: 8px;
+        font-weight: 800;
+      }
+
+      .hero p {
+        max-width: 740px;
+        margin: 0 auto;
+        font-size: 0.98rem;
+        opacity: 0.94;
+      }
+
+      /* Contenedor Principal */
+      .container {
+        max-width: 1050px;
+        margin: -24px auto 0;
+        padding: 0 16px;
+      }
+
+      /* Pestañas de Navegación */
+      .nav-tabs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      .tab-btn {
+        background: var(--card);
+        border: 2px solid transparent;
+        border-radius: 14px;
+        padding: 14px 16px;
+        cursor: pointer;
+        text-align: left;
+        box-shadow: var(--shadow);
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .tab-btn:hover {
+        transform: translateY(-2px);
+        border-color: #93c5fd;
+      }
+
+      .tab-btn.active {
+        border-color: var(--primary);
+        background: #eff6ff;
+      }
+
+      .tab-icon {
+        font-size: 1.5rem;
+      }
+
+      .tab-info strong {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--secondary);
+      }
+
+      .tab-info span {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      /* Secciones */
+      .section {
+        display: none;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .section.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 24px;
+        box-shadow: var(--shadow);
+        margin-bottom: 20px;
+        border: 1px solid var(--border);
+      }
+
+      .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .card-header h2 {
+        font-size: 1.25rem;
+        color: var(--secondary);
+      }
+
+      .badge {
+        background: #dbeafe;
+        color: #1e40af;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      /* Botones */
+      .btn {
+        border: none;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn-success {
+        background: var(--success);
+        color: #fff;
+      }
+
+      .btn-success:hover {
+        background: #059669;
+      }
+
+      .btn-outline {
+        background: #fff;
+        border: 1.5px solid var(--border);
+        color: var(--text);
+      }
+
+      .btn-outline:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.82rem;
+      }
+
+      /* Guía de Estudio */
+      .study-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 16px;
+      }
+
+      .study-item {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--primary);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .study-item h3 {
+        font-size: 1rem;
+        color: var(--primary-dark);
+        margin-bottom: 6px;
+      }
+
+      .study-item p {
+        font-size: 0.88rem;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+
+      .study-example {
+        background: #fff;
+        border: 1px dashed #cbd5e1;
+        padding: 8px 10px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        color: #334155;
+      }
+
+      /* Parte 1: Completar textos */
+      .passage-selector {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .word-bank {
+        background: #eff6ff;
+        border: 1px dashed #60a5fa;
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin-bottom: 18px;
+      }
+
+      .word-bank-title {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #1e40af;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .word-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .word-chip {
+        background: #fff;
+        border: 1px solid #93c5fd;
+        color: #1e3a8a;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+
+      .word-chip:hover {
+        background: #2563eb;
+        color: #fff;
+      }
+
+      .cloze-text {
+        font-size: 1.05rem;
+        line-height: 2.1;
+        color: #1e293b;
+        background: #f8fafc;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+
+      .blank-input {
+        border: none;
+        border-bottom: 2.5px solid var(--primary);
+        background: #fff;
+        padding: 2px 8px;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--primary-dark);
+        width: 145px;
+        border-radius: 6px 6px 0 0;
+        text-align: center;
+        transition: 0.2s;
+      }
+
+      .blank-input:focus {
+        outline: none;
+        background: #eff6ff;
+        border-bottom-color: var(--accent);
+      }
+
+      .blank-input.correct {
+        border-bottom-color: var(--success);
+        background: var(--success-bg);
+        color: #065f46;
+      }
+
+      .blank-input.incorrect {
+        border-bottom-color: var(--danger);
+        background: var(--danger-bg);
+        color: #991b1b;
+      }
+
+      .feedback-box {
+        margin-top: 16px;
+        padding: 16px;
+        border-radius: 12px;
+        display: none;
+      }
+
+      .feedback-box.show {
+        display: block;
+      }
+
+      .feedback-box.good {
+        background: var(--success-bg);
+        border: 1px solid #6ee7b7;
+        color: #065f46;
+      }
+
+      .feedback-box.warn {
+        background: #fffbeb;
+        border: 1px solid #fcd34d;
+        color: #92400e;
+      }
+
+      /* Parte 2: Selección Múltiple */
+      .filter-bar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .mcq-item {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+
+      .mcq-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .mcq-topic {
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--primary);
+        background: #dbeafe;
+        padding: 3px 9px;
+        border-radius: 6px;
+      }
+
+      .mcq-question {
+        font-size: 1.03rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: var(--secondary);
+      }
+
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+      }
+
+      .option-btn {
+        background: #fff;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 0.93rem;
+        cursor: pointer;
+        transition: 0.15s;
+        font-weight: 500;
+      }
+
+      .option-btn:hover:not(:disabled) {
+        border-color: var(--primary);
+        background: #eff6ff;
+      }
+
+      .option-btn.selected-correct {
+        background: var(--success-bg);
+        border-color: var(--success);
+        color: #065f46;
+        font-weight: 700;
+      }
+
+      .option-btn.selected-wrong {
+        background: var(--danger-bg);
+        border-color: var(--danger);
+        color: #991b1b;
+      }
+
+      .mcq-explanation {
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        display: none;
+      }
+
+      .mcq-explanation.show {
+        display: block;
+      }
+
+      /* Parte 3: Taller de Escritura */
+      .writing-prompt-box {
+        background: #eff6ff;
+        border-left: 4px solid var(--primary);
+        padding: 16px;
+        border-radius: 10px;
+        margin-bottom: 14px;
+      }
+
+      .connectors-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+        align-items: center;
+      }
+
+      .connector-chip {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .connector-chip:hover {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+
+      textarea.writing-area {
+        width: 100%;
+        min-height: 170px;
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 0.98rem;
+        line-height: 1.6;
+        resize: vertical;
+        transition: 0.2s;
+      }
+
+      textarea.writing-area:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      .writing-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .rubric-checklist {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .rubric-pill {
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        border: 1px solid var(--border);
+        background: #fff;
+      }
+
+      .rubric-pill.pass {
+        background: var(--success-bg);
+        border-color: #6ee7b7;
+        color: #065f46;
+      }
+
+      .rubric-pill.miss {
+        background: #fef2f2;
+        border-color: #fca5a5;
+        color: #991b1b;
+      }
+
+      /* Footer Firma Josbrevar07 con ajuste automático completo de imágenes */
+      .josbrevar-footer {
+        max-width: 1050px;
+        margin: 34px auto 0;
+        padding: 0 16px;
+      }
+
+      .footer-card {
+        background: var(--secondary);
+        color: #f8fafc;
+        border-radius: var(--radius);
+        padding: 28px 20px;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+
+      .promo-banner-box {
+        width: fit-content;
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto 18px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        background: #1e293b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .promo-banner-box img {
+        display: block;
+        width: auto;
+        max-width: min(100%, 480px);
+        height: auto;
+        max-height: 380px;
+        object-fit: contain;
+        transition: opacity 0.35s ease;
+      }
+
+      .promo-fallback {
+        padding: 18px 24px;
+        font-size: 0.94rem;
+        color: #cbd5e1;
+        font-weight: 600;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 16px 0;
+      }
+
+      .social-btn {
+        color: #fff;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 9px 16px;
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .social-btn i {
+        font-size: 1.15rem;
+      }
+
+      .social-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .social-btn.whatsapp:hover {
+        background: #25d366;
+        color: #fff;
+      }
+      .social-btn.instagram:hover {
+        background: linear-gradient(
+          45deg,
+          #f09433 0%,
+          #e6683c 25%,
+          #dc2743 50%,
+          #cc2366 75%,
+          #bc1888 100%
+        );
+        color: #fff;
+      }
+      .social-btn.facebook:hover {
+        background: #1877f2;
+        color: #fff;
+      }
+      .social-btn.youtube:hover {
+        background: #ff0000;
+        color: #fff;
+      }
+      .social-btn.website:hover {
+        background: #0ea5e9;
+        color: #fff;
+      }
+
+      .footer-credit {
+        font-size: 0.85rem;
+        color: #94a3b8;
+        margin-top: 10px;
+      }
+
+      @media (max-width: 600px) {
+        .blank-input {
+          width: 118px;
+        }
+        .card {
+          padding: 18px;
+        }
+        .promo-banner-box img {
+          max-height: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Barra Superior de Puntaje -->
+    <div class="hud-bar">
+      <div class="hud-inner">
+        <div class="hud-title">
+          🎓 Entrenador Examen Inglés Conversacional 10° Año
+        </div>
+        <div class="hud-stats">
+          <div class="stat-pill gold">
+            ⭐ Puntaje: <span id="hud-score">0</span> pts
+          </div>
+          <div class="stat-pill green">
+            🔥 Racha: <span id="hud-streak">0</span>
+          </div>
+          <div class="stat-pill">
+            ✅ Completados: <span id="hud-completed">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Encabezado Hero -->
+    <header class="hero">
+      <div class="hero-badge">Josbrevar 07 presenta</div>
+      <h1>Práctica Interactiva: Examen de Inglés Conversacional</h1>
+      <p>
+        Domina los temas de las Unidades 1 a la 9 con explicaciones claras en
+        español, textos en inglés para completar palabras clave, preguntas de
+        selección única y un taller de redacción con revisión automática.
+      </p>
+    </header>
+
+    <main class="container">
+      <!-- Pestañas de Navegación -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="tab-btn active" onclick="switchTab('study', this)">
+          <span class="tab-icon">📘</span>
+          <div class="tab-info">
+            <strong>1. Guía Rápida de Estudio</strong>
+            <span>Explicación de Gramática y Vocabulario</span>
+          </div>
+        </button>
+        <button class="tab-btn" onclick="switchTab('cloze', this)">
+          <span class="tab-icon">🧩</span>
+          <div class="tab-info">
+            <strong>2. Adivina la Palabra</strong>
+            <span>Textos en Inglés con Espacios</span>
+          </div>
+        </button>
+        <button class="tab-btn" onclick="switchTab('mcq', this)">
+          <span class="tab-icon">🎯</span>
+          <div class="tab-info">
+            <strong>3. Banco de Selección Única</strong>
+            <span>Preguntas Tipo Examen + Audio</span>
+          </div>
+        </button>
+        <button class="tab-btn" onclick="switchTab('writing', this)">
+          <span class="tab-icon">✍️</span>
+          <div class="tab-info">
+            <strong>4. Taller de Redacción</strong>
+            <span>Opinión y Reporte + Revisión</span>
+          </div>
+        </button>
+      </nav>
+
+      <!-- SECCIÓN 1: GUÍA RÁPIDA DE ESTUDIO -->
+      <section id="sec-study" class="section active">
+        <div class="card">
+          <div class="card-header">
+            <h2>📘 Resumen de Temas del Examen (Unidades 1 – 9)</h2>
+            <span class="badge"
+              >Explicación en Español + Ejemplos en Inglés</span
+            >
+          </div>
+          <p
+            style="margin-bottom: 16px; color: var(--muted); font-size: 0.93rem"
+          >
+            Repasa las reglas gramaticales y el vocabulario clave antes de
+            comenzar los ejercicios. Haz clic en 🔊 en cualquier ejemplo para
+            escuchar su pronunciación en inglés.
+          </p>
+
+          <div class="study-grid">
+            <div class="study-item">
+              <h3>1. Tiempos Perfectos y Narrativos (Unidades 1, 2, 3, 5)</h3>
+              <p>
+                <strong>Present Perfect:</strong> acciones pasadas con conexión
+                al presente (<em>have/has + participio pasado</em
+                >).<br /><strong>Past Perfect / Continuous:</strong> acciones
+                que ocurrieron antes de otro momento en el pasado (<em
+                  >had + participio pasado</em
+                >).
+              </p>
+              <div class="study-example">
+                "By the time the police arrived, the suspect
+                <strong>had already escaped</strong>."
+                <button
+                  class="btn btn-outline btn-sm"
+                  style="margin-top: 6px"
+                  onclick="
+                    speakText(
+                      'By the time the police arrived, the suspect had already escaped.',
+                    )
+                  "
+                >
+                  🔊 Escuchar en inglés
+                </button>
+              </div>
+            </div>
+
+            <div class="study-item">
+              <h3>2. Condicionales y Verbos Modales (Unidades 3, 4, 6, 8)</h3>
+              <p>
+                <strong>2.º y 3.º Condicional:</strong> situaciones hipotéticas
+                en el presente (<em>If + pasado simple, would + verbo</em>) o en
+                el pasado.<br /><strong
+                  >Modales (must, might, should, could):</strong
+                >
+                deducción, obligación y consejo.
+              </p>
+              <div class="study-example">
+                "If companies <strong>offered</strong> flexible hours, staff
+                productivity <strong>would increase</strong>."
+                <button
+                  class="btn btn-outline btn-sm"
+                  style="margin-top: 6px"
+                  onclick="
+                    speakText(
+                      'If companies offered flexible hours, staff productivity would increase.',
+                    )
+                  "
+                >
+                  🔊 Escuchar en inglés
+                </button>
+              </div>
+            </div>
+
+            <div class="study-item">
+              <h3>3. Voz Pasiva y Reporting Verbs (Unidades 4, 5, 7)</h3>
+              <p>
+                <strong>Voz Pasiva:</strong> destaca la acción y no quién la
+                hace (<em>verbo to be + participio pasado</em>).<br /><strong
+                  >Reporting Verbs:</strong
+                >
+                verbos para reportar ideas como
+                <em>suggest, advise, warn, claim, deny</em>.
+              </p>
+              <div class="study-example">
+                "New green parks <strong>are being built</strong> to improve
+                city development."
+                <button
+                  class="btn btn-outline btn-sm"
+                  style="margin-top: 6px"
+                  onclick="
+                    speakText(
+                      'New green parks are being built to improve city development.',
+                    )
+                  "
+                >
+                  🔊 Escuchar en inglés
+                </button>
+              </div>
+            </div>
+
+            <div class="study-item">
+              <h3>4. Relative Clauses y Question Tags (Unidades 2, 7, 8, 9)</h3>
+              <p>
+                <strong>Relative Clauses:</strong> unen ideas usando
+                <em>who</em> (personas), <em>which/that</em> (cosas),
+                <em>whose</em> (posesión) y
+                <em>where</em> (lugares).<br /><strong>Question Tags:</strong>
+                preguntas cortas al final; si la oración es positiva, el tag es
+                negativo (y viceversa).
+              </p>
+              <div class="study-example">
+                "You finished the workplace report on time,
+                <strong>didn't you</strong>?"
+                <button
+                  class="btn btn-outline btn-sm"
+                  style="margin-top: 6px"
+                  onclick="
+                    speakText(
+                      'You finished the workplace report on time, didnt you?',
+                    )
+                  "
+                >
+                  🔊 Escuchar en inglés
+                </button>
+              </div>
+            </div>
+
+            <div class="study-item">
+              <h3>5. Formación de Palabras (Unidades 1, 2, 3, 7, 8)</h3>
+              <p>
+                <strong>Prefijos y Sufijos:</strong> cambian la categoría de la
+                palabra (sustantivo, adjetivo, verbo o negación) usando
+                terminaciones como <em>-ment, -tion, -ous, -able</em> o prefijos
+                como <em>un-, dis-</em>.
+              </p>
+              <div class="study-example">
+                "achieve (verb) → <strong>achievement</strong> (noun) |
+                environment → <strong>environmental</strong> (adj)"
+                <button
+                  class="btn btn-outline btn-sm"
+                  style="margin-top: 6px"
+                  onclick="
+                    speakText(
+                      'Achieve becomes achievement. Environment becomes environmental.',
+                    )
+                  "
+                >
+                  🔊 Escuchar en inglés
+                </button>
+              </div>
+            </div>
+
+            <div class="study-item">
+              <h3>6. Temas Clave de Vocabulario (Unidades 3 – 9)</h3>
+              <p>
+                <strong>Temas:</strong> Éxito y fracaso, cuerpo humano,
+                sustantivos abstractos (<em>resilience, justice</em>),
+                desarrollo urbano, crimen, medio ambiente, arte y cultura, y
+                responsabilidades laborales.
+              </p>
+              <div class="study-example">
+                "True <strong>resilience</strong> means learning from every
+                <strong>setback</strong>."
+                <button
+                  class="btn btn-outline btn-sm"
+                  style="margin-top: 6px"
+                  onclick="
+                    speakText(
+                      'True resilience means learning from every setback.',
+                    )
+                  "
+                >
+                  🔊 Escuchar en inglés
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 2: COMPLETAR TEXTOS EN CONTEXTO -->
+      <section id="sec-cloze" class="section">
+        <div class="card">
+          <div class="card-header">
+            <h2>🧩 Lectura en Contexto: Adivina la Palabra Faltante</h2>
+            <span class="badge">Vocabulario y Gramática Unidades 1–9</span>
+          </div>
+
+          <p
+            style="margin-bottom: 14px; color: var(--muted); font-size: 0.92rem"
+          >
+            <strong>Instrucciones:</strong> Lee atentamente cada texto en inglés
+            y completa los espacios en blanco con la palabra correcta según el
+            contexto. Puedes escribirla directamente o hacer clic en una palabra
+            del banco de ayuda.
+          </p>
+
+          <div class="passage-selector" id="cloze-tabs"></div>
+
+          <div class="word-bank">
+            <div class="word-bank-title">
+              <span
+                >💡 Banco de Palabras (Haz clic en una palabra para colocarla en
+                el espacio activo, o escríbela tú mismo):</span
+              >
+              <button class="btn btn-outline btn-sm" onclick="toggleWordBank()">
+                Ocultar / Mostrar Ayuda
+              </button>
+            </div>
+            <div class="word-chips" id="cloze-word-chips"></div>
+          </div>
+
+          <div class="cloze-text" id="cloze-passage-container"></div>
+
+          <div
+            style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap"
+          >
+            <button class="btn btn-primary" onclick="checkClozeAnswers()">
+              ✅ Revisar Mis Respuestas
+            </button>
+            <button class="btn btn-outline" onclick="resetClozePassage()">
+              🔄 Reiniciar Texto
+            </button>
+            <button class="btn btn-outline" onclick="readCurrentPassage()">
+              🔊 Escuchar Texto Completo
+            </button>
+          </div>
+
+          <div class="feedback-box" id="cloze-feedback"></div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 3: BANCO DE SELECCIÓN ÚNICA -->
+      <section id="sec-mcq" class="section">
+        <div class="card">
+          <div class="card-header">
+            <h2>🎯 Práctica de Selección Única Tipo Examen</h2>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button class="btn btn-primary btn-sm" onclick="renderMCQs(true)">
+                🔀 Mezclar Preguntas
+              </button>
+            </div>
+          </div>
+
+          <p
+            style="margin-bottom: 14px; color: var(--muted); font-size: 0.92rem"
+          >
+            <strong>Instrucciones:</strong> Selecciona la opción correcta en
+            inglés para cada pregunta. Al responder, recibirás una explicación
+            inmediata en español sobre la regla aplicada.
+          </p>
+
+          <div class="filter-bar" id="mcq-filters">
+            <button
+              class="btn btn-primary btn-sm"
+              onclick="filterMCQs('ALL', this)"
+            >
+              Todos los Temas (15)
+            </button>
+            <button
+              class="btn btn-outline btn-sm"
+              onclick="filterMCQs('Grammar', this)"
+            >
+              Estructuras Gramaticales
+            </button>
+            <button
+              class="btn btn-outline btn-sm"
+              onclick="filterMCQs('Vocabulary', this)"
+            >
+              Vocabulario y Formación
+            </button>
+            <button
+              class="btn btn-outline btn-sm"
+              onclick="filterMCQs('Reading', this)"
+            >
+              Comprensión y Lógica
+            </button>
+          </div>
+
+          <div id="mcq-list"></div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN 4: TALLER DE REDACCIÓN -->
+      <section id="sec-writing" class="section">
+        <div class="card">
+          <div class="card-header">
+            <h2>✍️ Taller de Redacción: Párrafo de Opinión y Reporte</h2>
+            <span class="badge">Evaluación Automática en Español</span>
+          </div>
+
+          <p
+            style="margin-bottom: 14px; color: var(--muted); font-size: 0.92rem"
+          >
+            <strong>Instrucciones:</strong> Elige uno de los dos temas del
+            examen, redacta tu texto en inglés (entre 70 y 130 palabras) y
+            presiona <strong>"Obtener Revisión del Tutor"</strong> para recibir
+            retroalimentación detallada.
+          </p>
+
+          <div
+            style="
+              display: flex;
+              gap: 10px;
+              flex-wrap: wrap;
+              margin-bottom: 16px;
+            "
+          >
+            <button
+              class="btn btn-primary"
+              id="btn-prompt-opinion"
+              onclick="selectWritingTask('opinion')"
+            >
+              Tarea A: Productividad Laboral (Opinión)
+            </button>
+            <button
+              class="btn btn-outline"
+              id="btn-prompt-report"
+              onclick="selectWritingTask('report')"
+            >
+              Tarea B: Redacción de un Reporte Formal
+            </button>
+          </div>
+
+          <div class="writing-prompt-box" id="writing-prompt-display"></div>
+
+          <div class="connectors-bar">
+            <span
+              style="font-size: 0.82rem; font-weight: 700; color: var(--muted)"
+              >Haz clic para insertar conectores en inglés:</span
+            >
+            <button
+              class="connector-chip"
+              onclick="insertConnector('In my opinion, ')"
+            >
+              In my opinion,
+            </button>
+            <button
+              class="connector-chip"
+              onclick="insertConnector('Furthermore, ')"
+            >
+              Furthermore,
+            </button>
+            <button
+              class="connector-chip"
+              onclick="insertConnector('On the other hand, ')"
+            >
+              On the other hand,
+            </button>
+            <button
+              class="connector-chip"
+              onclick="insertConnector('As a result, ')"
+            >
+              As a result,
+            </button>
+            <button
+              class="connector-chip"
+              onclick="insertConnector('For instance, ')"
+            >
+              For instance,
+            </button>
+            <button
+              class="connector-chip"
+              onclick="insertConnector('In conclusion, ')"
+            >
+              In conclusion,
+            </button>
+            <button
+              class="connector-chip"
+              onclick="insertConnector('It is recommended that ')"
+            >
+              It is recommended that
+            </button>
+          </div>
+
+          <textarea
+            id="writing-input"
+            class="writing-area"
+            placeholder="Write your paragraph or report here in English (aim for 70–130 words)..."
+            oninput="updateWordCount()"
+          ></textarea>
+
+          <div class="writing-toolbar">
+            <span
+              style="font-size: 0.88rem; font-weight: 600; color: var(--muted)"
+              >Conteo de palabras: <strong id="word-count">0</strong> palabras
+              (Meta: 70+ palabras)</span
+            >
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button class="btn btn-success" onclick="evaluateWriting()">
+                🔍 Obtener Revisión del Tutor
+              </button>
+              <button class="btn btn-outline" onclick="toggleModelAnswer()">
+                👀 Ver Ejemplo Modelo
+              </button>
+              <button class="btn btn-outline" onclick="clearWriting()">
+                🗑️ Limpiar
+              </button>
+            </div>
+          </div>
+
+          <div class="feedback-box" id="writing-feedback"></div>
+          <div
+            class="feedback-box good"
+            id="writing-model"
+            style="margin-top: 12px"
+          ></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Firma Josbrevar07 con ajuste completo de imágenes promocionales -->
+    <footer class="josbrevar-footer">
+      <div class="footer-card">
+        <div class="promo-banner-box">
+          <img
+            id="promo-img"
+            src="LAL.jpg"
+            alt="Servicios Educativos Josbrevar07"
+            onerror="handlePromoError(this)"
+          />
+          <div
+            id="promo-fallback-text"
+            class="promo-fallback"
+            style="display: none"
+          >
+            🚀 Josbrevar07 Academy • Cursos de Inglés, Teoría de Manejo y
+            Desarrollo Web
+          </div>
+        </div>
+
+        <h3 style="font-size: 1.15rem; margin-bottom: 4px">
+          Josbrevar07 • Soluciones Educativas y Digitales
+        </h3>
+        <div class="social-links">
+          <a
+            class="social-btn whatsapp"
+            href="https://wa.me/50686917316"
+            target="_blank"
+            rel="noopener"
+            aria-label="WhatsApp"
+          >
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </a>
+          <a
+            class="social-btn instagram"
+            href="https://www.instagram.com/josbrevar07"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram"
+          >
+            <i class="fa-brands fa-instagram"></i> Instagram
+          </a>
+          <a
+            class="social-btn facebook"
+            href="https://www.facebook.com/josue.brenesvargas"
+            target="_blank"
+            rel="noopener"
+            aria-label="Facebook"
+          >
+            <i class="fa-brands fa-facebook"></i> Facebook
+          </a>
+          <a
+            class="social-btn youtube"
+            href="https://www.youtube.com/@josbrevar0773"
+            target="_blank"
+            rel="noopener"
+            aria-label="YouTube"
+          >
+            <i class="fa-brands fa-youtube"></i> YouTube
+          </a>
+          <a
+            class="social-btn website"
+            href="https://clases-de-manejo-personalizadas.com/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Website"
+          >
+            <i class="fa-solid fa-globe"></i> Sitio Web
+          </a>
+        </div>
+        <p class="footer-credit">
+          Ejercicio en línea creado y diseñado en Santiago de Puriscal, San
+          José, Costa Rica.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      /* ================= ESTADO GLOBAL ================= */
+      let score = 0;
+      let streak = 0;
+      let completedSet = new Set();
+      let activeBlankInput = null;
+      let currentPassageIndex = 0;
+      let currentMCQFilter = "ALL";
+      let currentWritingTask = "opinion";
+
+      function addPoints(id, pts) {
+        if (!completedSet.has(id)) {
+          completedSet.add(id);
+          score += pts;
+          streak += 1;
+          updateHUD();
+        }
+      }
+
+      function breakStreak() {
+        streak = 0;
+        updateHUD();
+      }
+
+      function updateHUD() {
+        document.getElementById("hud-score").textContent = score;
+        document.getElementById("hud-streak").textContent = streak;
+        document.getElementById("hud-completed").textContent =
+          completedSet.size;
+      }
+
+      function speakText(text) {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      }
+
+      /* ================= NAVEGACIÓN POR PESTAÑAS ================= */
+      function switchTab(tabId, btn) {
+        document
+          .querySelectorAll(".section")
+          .forEach((s) => s.classList.remove("active"));
+        document
+          .querySelectorAll(".tab-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("sec-" + tabId).classList.add("active");
+        btn.classList.add("active");
+      }
+
+      /* ================= PARTE 1: TEXTOS PARA COMPLETAR ================= */
+      const clozePassages = [
+        {
+          title: "Texto 1: Transforming Modern Cities & Sustainability",
+          topic:
+            "Desarrollo Urbano, Medio Ambiente y Voz Pasiva (Unidades 5, 6, 7)",
+          words: [
+            "sustainable",
+            "infrastructure",
+            "reduced",
+            "who",
+            "awareness",
+            "achievements",
+          ],
+          segments: [
+            "Over the last decade, rapid urban growth has forced leaders to rethink city ",
+            {
+              answer: "infrastructure",
+              hint: "sustantivo: carreteras, puentes y sistemas públicos",
+            },
+            ". In many capitals, bike lanes and green parks have been built so that carbon emissions can be ",
+            {
+              answer: "reduced",
+              hint: "participio pasado de 'reduce' (voz pasiva)",
+            },
+            " significantly. Environmentalists ",
+            {
+              answer: "who",
+              hint: "pronombre relativo para referirse a personas",
+            },
+            " campaign for cleaner air emphasize that public ",
+            {
+              answer: "awareness",
+              hint: "sustantivo formado a partir de 'aware' (conciencia)",
+            },
+            " is essential. Creating ",
+            {
+              answer: "sustainable",
+              hint: "adjetivo: sostenible / amigable con el ambiente",
+            },
+            " neighborhoods is now considered one of the greatest ",
+            {
+              answer: "achievements",
+              hint: "sustantivo plural: logros (Unidad 3)",
+            },
+            " of modern urban planning.",
+          ],
+        },
+        {
+          title: "Texto 2: Resilience, Failure & Career Growth",
+          topic:
+            "Éxito/Fracaso, Condicionales y Formación de Palabras (Unidades 1, 3, 4, 9)",
+          words: [
+            "resilience",
+            "overcome",
+            "qualifications",
+            "had",
+            "determination",
+            "unsuccessful",
+          ],
+          segments: [
+            "Every entrepreneur experiences ",
+            {
+              answer: "unsuccessful",
+              hint: "adjetivo con prefijo un- (opuesto a 'successful')",
+            },
+            " projects before reaching the top. When Maya applied for her dream job, she realized she ",
+            { answer: "had", hint: "verbo auxiliar para Past Perfect" },
+            " underestimated the professional ",
+            {
+              answer: "qualifications",
+              hint: "sustantivo plural: títulos, habilidades y requisitos",
+            },
+            " needed for the role. Instead of giving up, she showed incredible ",
+            {
+              answer: "resilience",
+              hint: "sustantivo abstracto: capacidad de recuperarse ante dificultades",
+            },
+            " and took extra courses. If she hadn't trained with such ",
+            {
+              answer: "determination",
+              hint: "sustantivo formado a partir de 'determine'",
+            },
+            ", she would never have been able to ",
+            {
+              answer: "overcome",
+              hint: "verbo: superar o vencer un obstáculo",
+            },
+            " her initial failure.",
+          ],
+        },
+        {
+          title: "Texto 3: Arts, Culture & Crime Prevention",
+          topic:
+            "Arte, Crimen, Reporting Verbs y Question Tags (Unidades 6, 7, 8)",
+          words: [
+            "vandalism",
+            "suggested",
+            "creativity",
+            "whose",
+            "haven't",
+            "cultural",
+          ],
+          segments: [
+            "Local authorities recently noticed a rise in street ",
+            {
+              answer: "vandalism",
+              hint: "sustantivo: destrucción deliberada de propiedad pública",
+            },
+            " in abandoned districts. Community leaders ",
+            {
+              answer: "suggested",
+              hint: "reporting verb en tiempo pasado (sugirieron)",
+            },
+            " transforming empty walls into public murals. Young artists ",
+            {
+              answer: "whose",
+              hint: "pronombre relativo de posesión (cuyo/cuya)",
+            },
+            " work reflects local heritage brought ",
+            {
+              answer: "creativity",
+              hint: "sustantivo formado a partir de 'creative'",
+            },
+            " and pride back to the streets. These ",
+            {
+              answer: "cultural",
+              hint: "adjetivo formado a partir de 'culture'",
+            },
+            " programs have lowered youth crime rates, ",
+            {
+              answer: "haven't",
+              hint: "auxiliar negativo para el question tag de 'have lowered'",
+            },
+            " they?",
+          ],
+        },
+      ];
+
+      function initCloze() {
+        const tabsEl = document.getElementById("cloze-tabs");
+        tabsEl.innerHTML = clozePassages
+          .map(
+            (p, idx) => `
+        <button class="btn ${idx === 0 ? "btn-primary" : "btn-outline"} btn-sm" onclick="loadClozePassage(${idx}, this)">
+          ${p.title}
+        </button>
+      `,
+          )
+          .join("");
+        loadClozePassage(0);
+      }
+
+      function loadClozePassage(index, btnEl) {
+        currentPassageIndex = index;
+        if (btnEl) {
+          document.querySelectorAll("#cloze-tabs .btn").forEach((b) => {
+            b.classList.remove("btn-primary");
+            b.classList.add("btn-outline");
+          });
+          btnEl.classList.remove("btn-outline");
+          btnEl.classList.add("btn-primary");
+        }
+
+        const p = clozePassages[index];
+        const chipsEl = document.getElementById("cloze-word-chips");
+        const shuffledWords = [...p.words].sort(() => Math.random() - 0.5);
+        chipsEl.innerHTML = shuffledWords
+          .map(
+            (w) => `
+        <span class="word-chip" onclick="fillActiveBlank('${w}')">${w}</span>
+      `,
+          )
+          .join("");
+
+        const container = document.getElementById("cloze-passage-container");
+        let blankCounter = 0;
+        container.innerHTML =
+          `<div style="font-size:0.84rem; font-weight:700; color:var(--primary); margin-bottom:10px;">📌 Enfoque del texto: ${p.topic}</div>` +
+          p.segments
+            .map((seg) => {
+              if (typeof seg === "string") return seg;
+              const id = `blank-${index}-${blankCounter++}`;
+              return `<input type="text" id="${id}" class="blank-input" data-answer="${seg.answer}" title="Pista: ${seg.hint}" placeholder="(${blankCounter})..." onfocus="activeBlankInput=this" />`;
+            })
+            .join("");
+
+        activeBlankInput = container.querySelector(".blank-input");
+        const fb = document.getElementById("cloze-feedback");
+        fb.className = "feedback-box";
+        fb.innerHTML = "";
+      }
+
+      function fillActiveBlank(word) {
+        if (!activeBlankInput) {
+          activeBlankInput = document.querySelector(
+            "#cloze-passage-container .blank-input",
+          );
+        }
+        if (activeBlankInput) {
+          activeBlankInput.value = word;
+          const inputs = Array.from(
+            document.querySelectorAll("#cloze-passage-container .blank-input"),
+          );
+          const nextIdx = inputs.indexOf(activeBlankInput) + 1;
+          if (nextIdx < inputs.length) {
+            activeBlankInput = inputs[nextIdx];
+            activeBlankInput.focus();
+          }
+        }
+      }
+
+      function toggleWordBank() {
+        const el = document.getElementById("cloze-word-chips");
+        el.style.display = el.style.display === "none" ? "flex" : "none";
+      }
+
+      function checkClozeAnswers() {
+        const inputs = document.querySelectorAll(
+          "#cloze-passage-container .blank-input",
+        );
+        let correctCount = 0;
+        let details = [];
+
+        inputs.forEach((inp, i) => {
+          const userVal = inp.value.trim().toLowerCase();
+          const correctVal = inp.dataset.answer.toLowerCase();
+          inp.classList.remove("correct", "incorrect");
+
+          if (userVal === correctVal) {
+            inp.classList.add("correct");
+            correctCount++;
+            addPoints(`cloze-${currentPassageIndex}-${i}`, 10);
+            details.push(
+              `<li>✅ Espacio (${i + 1}): <strong>${inp.dataset.answer}</strong> — ¡Excelente!</li>`,
+            );
+          } else {
+            inp.classList.add("incorrect");
+            breakStreak();
+            details.push(
+              `<li>❌ Espacio (${i + 1}): Escribiste <em>"${inp.value || "vacío"}"</em> → Palabra correcta: <strong>${inp.dataset.answer}</strong> (${inp.title})</li>`,
+            );
+          }
+        });
+
+        const fb = document.getElementById("cloze-feedback");
+        fb.className = `feedback-box show ${correctCount === inputs.length ? "good" : "warn"}`;
+        fb.innerHTML = `
+        <strong>Resultado: ${correctCount} de ${inputs.length} respuestas correctas.</strong>
+        <ul style="margin-top:8px; padding-left:20px; font-size:0.9rem;">${details.join("")}</ul>
+      `;
+      }
+
+      function resetClozePassage() {
+        loadClozePassage(currentPassageIndex);
+      }
+
+      function readCurrentPassage() {
+        const p = clozePassages[currentPassageIndex];
+        const fullText = p.segments
+          .map((s) => (typeof s === "string" ? s : s.answer))
+          .join("");
+        speakText(fullText);
+      }
+
+      /* ================= PARTE 2: BANCO DE SELECCIÓN ÚNICA ================= */
+      const mcqBank = [
+        {
+          id: "mcq1",
+          category: "Grammar",
+          topic: "Tiempos Perfectos y Narrativos (Unidad 2)",
+          question:
+            "When I arrived at the station, the train ______, so I had to wait for the next one.",
+          options: [
+            "has already left",
+            "had already left",
+            "was already leaving",
+            "already leaves",
+          ],
+          answer: 1,
+          explanation:
+            "Se usa Past Perfect ('had already left') para expresar una acción que ocurrió antes de otra acción en el pasado ('arrived').",
+        },
+        {
+          id: "mcq2",
+          category: "Grammar",
+          topic: "Condicionales (Unidad 6)",
+          question:
+            "If the city council ______ more recycling centers, pollution levels would drop dramatically.",
+          options: ["builds", "will build", "built", "had built"],
+          answer: 2,
+          explanation:
+            "Estructura del Segundo Condicional: If + Past Simple ('built'), ... would + verbo base ('would drop') para situaciones hipotéticas.",
+        },
+        {
+          id: "mcq3",
+          category: "Grammar",
+          topic: "Voz Pasiva (Unidad 5)",
+          question:
+            "Several new security cameras ______ in the downtown area next month to prevent crime.",
+          options: [
+            "will install",
+            "will be installed",
+            "have installed",
+            "are installing",
+          ],
+          answer: 1,
+          explanation:
+            "Se necesita Voz Pasiva en futuro ('will be installed') porque las cámaras de seguridad reciben la acción, no la realizan.",
+        },
+        {
+          id: "mcq4",
+          category: "Grammar",
+          topic: "Reporting Verbs (Unidad 4)",
+          question:
+            "The manager ______ working remotely on Fridays to boost employee morale.",
+          options: ["suggested", "told", "persuaded", "agreed"],
+          answer: 0,
+          explanation:
+            "El verbo 'suggest' va seguido directamente por un gerundio (-ing: 'working'), mientras que 'tell' y 'persuade' requieren un objeto + infinitivo.",
+        },
+        {
+          id: "mcq5",
+          category: "Grammar",
+          topic: "Question Tags (Unidad 9)",
+          question:
+            "Nobody in the human resources department has reviewed the new policy yet, ______?",
+          options: ["hasn't he", "have they", "haven't they", "did they"],
+          answer: 1,
+          explanation:
+            "'Nobody' tiene significado negativo, por lo que el question tag debe ir en afirmativo ('have they').",
+        },
+        {
+          id: "mcq6",
+          category: "Grammar",
+          topic: "Relative Clauses (Unidad 7)",
+          question:
+            "She is the architect ______ sustainable skyscraper won the international design award.",
+          options: ["who", "which", "whose", "whom"],
+          answer: 2,
+          explanation:
+            "'Whose' indica posesión (el rascacielos sostenible de la arquitecta).",
+        },
+        {
+          id: "mcq7",
+          category: "Grammar",
+          topic: "Verbos Modales de Deducción (Unidad 8)",
+          question:
+            "Look at those dark clouds and strong winds! A severe storm ______ hit the coast tonight.",
+          options: ["must", "can't", "shouldn't", "might"],
+          answer: 3,
+          explanation:
+            "'Might' expresa una posibilidad futura basada en evidencia actual; 'must' se usa para certeza en el presente.",
+        },
+        {
+          id: "mcq8",
+          category: "Vocabulary",
+          topic: "Formación de Palabras: Prefijos y Sufijos (Unidad 3)",
+          question:
+            "Despite facing many obstacles, his ______ helped him finish the marathon in record time.",
+          options: ["determine", "determined", "determination", "determining"],
+          answer: 2,
+          explanation:
+            "Después del adjetivo posesivo 'his' se requiere un sustantivo: 'determination' (sufijo -tion).",
+        },
+        {
+          id: "mcq9",
+          category: "Vocabulary",
+          topic: "Cuerpo Humano y Modismos (Unidad 4)",
+          question:
+            "Before giving a big presentation at work, it is normal to get ______ in your stomach.",
+          options: ["butterflies", "muscles", "nerves", "heartbeats"],
+          answer: 0,
+          explanation:
+            "'To have butterflies in your stomach' es una expresión idiomática que significa sentir nervios antes de algo importante.",
+        },
+        {
+          id: "mcq10",
+          category: "Vocabulary",
+          topic: "Crimen y Justicia (Unidad 6)",
+          question:
+            "The witness gave a detailed description that helped detectives catch the ______.",
+          options: ["victim", "culprit", "jury", "alibi"],
+          answer: 1,
+          explanation:
+            "'Culprit' significa el culpable o responsable de cometer un delito.",
+        },
+        {
+          id: "mcq11",
+          category: "Vocabulary",
+          topic: "Trabajo y Responsabilidades Laborales (Unidad 9)",
+          question:
+            "One of the main ______ of a project coordinator is ensuring deadlines are met by the team.",
+          options: ["benefits", "duties", "salaries", "vacancies"],
+          answer: 1,
+          explanation:
+            "'Duties' se refiere a las tareas y responsabilidades propias de un puesto de trabajo.",
+        },
+        {
+          id: "mcq12",
+          category: "Vocabulary",
+          topic: "Formación de Palabras: Adjetivos (Unidad 8)",
+          question:
+            "The museum's new interactive exhibition was both educational and highly ______.",
+          options: [
+            "entertain",
+            "entertainment",
+            "entertaining",
+            "entertainer",
+          ],
+          answer: 2,
+          explanation:
+            "Se necesita el adjetivo 'entertaining' (entretenida) en estructura paralela con 'educational'.",
+        },
+        {
+          id: "mcq13",
+          category: "Reading",
+          topic: "Ideas Principales y Conexiones Lógicas (Unidad 8)",
+          question:
+            "Read: 'Although automation handles repetitive tasks faster, human creativity remains irreplaceable in strategic decision-making.' What is the speaker's main point?",
+          options: [
+            "Robots will replace all human workers soon.",
+            "Automation is useless for repetitive jobs.",
+            "Technology and human creativity serve different, complementary roles.",
+            "Strategic decisions should be made exclusively by software.",
+          ],
+          answer: 2,
+          explanation:
+            "El conector de contraste 'Although' equilibra la rapidez de la automatización con el valor irremplazable de la creatividad humana.",
+        },
+        {
+          id: "mcq14",
+          category: "Reading",
+          topic: "Claves Contextuales (Unidad 6)",
+          question:
+            "Read: 'The mayor's plan to pedestrianize the historic center was met with skepticism at first, yet shop owners soon saw sales double.' What does 'skepticism' mean here?",
+          options: [
+            "Immediate enthusiasm",
+            "Doubt and hesitation",
+            "Financial support",
+            "Legal approval",
+          ],
+          answer: 1,
+          explanation:
+            "La palabra 'yet' (sin embargo) contrasta la duda inicial ('skepticism') con el resultado positivo posterior.",
+        },
+        {
+          id: "mcq15",
+          category: "Grammar",
+          topic: "Estructuras de Infinitivo (Unidad 5)",
+          question:
+            "Many companies encourage their employees ______ short breaks every two hours to prevent burnout.",
+          options: ["taking", "take", "to take", "taken"],
+          answer: 2,
+          explanation:
+            "El patrón verbal correcto es: encourage + objeto ('their employees') + infinitivo con 'to' ('to take').",
+        },
+      ];
+
+      let displayedMCQs = [...mcqBank];
+
+      function filterMCQs(category, btnEl) {
+        currentMCQFilter = category;
+        document.querySelectorAll("#mcq-filters .btn").forEach((b) => {
+          b.classList.remove("btn-primary");
+          b.classList.add("btn-outline");
+        });
+        btnEl.classList.remove("btn-outline");
+        btnEl.classList.add("btn-primary");
+        renderMCQs(false);
+      }
+
+      function renderMCQs(shuffle) {
+        if (shuffle) {
+          displayedMCQs = [...mcqBank].sort(() => Math.random() - 0.5);
+        }
+        const list = displayedMCQs.filter(
+          (q) => currentMCQFilter === "ALL" || q.category === currentMCQFilter,
+        );
+        const container = document.getElementById("mcq-list");
+
+        container.innerHTML = list
+          .map(
+            (q, idx) => `
+        <div class="mcq-item" id="card-${q.id}">
+          <div class="mcq-meta">
+            <span class="mcq-topic">${q.topic}</span>
+            <button class="btn btn-outline btn-sm" onclick="speakText('${q.question.replace(/'/g, "\\'").replace(/____/g, "blank")}')">🔊 Escuchar Pregunta</button>
+          </div>
+          <div class="mcq-question">${idx + 1}. ${q.question}</div>
+          <div class="options-grid">
+            ${q.options
+              .map(
+                (opt, oIdx) => `
+              <button class="option-btn" onclick="selectMCQOption('${q.id}', ${oIdx}, this)">
+                <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+              </button>
+            `,
+              )
+              .join("")}
+          </div>
+          <div class="mcq-explanation" id="exp-${q.id}"></div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      function selectMCQOption(qId, chosenIdx, btnEl) {
+        const q = mcqBank.find((item) => item.id === qId);
+        const card = document.getElementById(`card-${qId}`);
+        const allBtns = card.querySelectorAll(".option-btn");
+        const expEl = document.getElementById(`exp-${qId}`);
+
+        allBtns.forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === q.answer) b.classList.add("selected-correct");
+        });
+
+        if (chosenIdx === q.answer) {
+          addPoints(qId, 15);
+          expEl.style.background = "var(--success-bg)";
+          expEl.style.color = "#065f46";
+          expEl.innerHTML = `✅ <strong>¡Excelente!</strong> ${q.explanation}`;
+        } else {
+          btnEl.classList.add("selected-wrong");
+          breakStreak();
+          expEl.style.background = "var(--danger-bg)";
+          expEl.style.color = "#991b1b";
+          expEl.innerHTML = `❌ <strong>Respuesta incorrecta.</strong> La opción correcta es <strong>${q.options[q.answer]}</strong>. ${q.explanation}`;
+        }
+        expEl.classList.add("show");
+      }
+
+      /* ================= PARTE 3: TALLER DE REDACCIÓN ================= */
+      const writingTasks = {
+        opinion: {
+          title:
+            "Indicador del Examen: Discutir y explicar estrategias laborales (Giving Your Opinion)",
+          prompt:
+            "Redacta un párrafo de opinión bien estructurado en inglés (70–130 palabras) explicando cómo diferentes estrategias en el lugar de trabajo (como horarios flexibles, teletrabajo, comunicación clara o reconocimiento al personal) pueden mejorar la productividad. Intenta incluir al menos un condicional o verbo modal y conectores.",
+          keywords: [
+            "productivity",
+            "staff",
+            "employees",
+            "workplace",
+            "flexible",
+            "communication",
+            "motivation",
+            "strategy",
+            "strategies",
+            "environment",
+            "remote",
+            "team",
+          ],
+          model: `<strong>Ejemplo Modelo en Inglés (Opinion Paragraph):</strong><br>
+        In my opinion, implementing thoughtful workplace strategies is essential to boost staff productivity. First, if companies offered flexible working hours, employees would manage their personal responsibilities better and feel less stressed. Furthermore, clear communication and regular feedback ensure that every team member understands their job duties. For instance, recognizing staff achievements creates a positive environment where workers feel valued and motivated to perform at their best. In conclusion, when organizations invest in employee well-being and flexibility, overall productivity increases significantly.`,
+        },
+        report: {
+          title:
+            "Indicador del Examen: Escribir un reporte coherente y bien organizado (A Report)",
+          prompt:
+            "Redacta un reporte formal corto en inglés (80–140 palabras) dirigido al director de tu colegio o gerente de empresa sobre cómo mejorar la sostenibilidad o la tecnología en la institución. Organízalo con secciones claras (Introduction, Current Findings y Recommendations) usando un tono formal y voz pasiva o verbos modales.",
+          keywords: [
+            "report",
+            "purpose",
+            "aim",
+            "findings",
+            "recommend",
+            "recommendation",
+            "should",
+            "improve",
+            "conclusion",
+            "students",
+            "facilities",
+            "sustainable",
+          ],
+          model: `<strong>Ejemplo Modelo en Inglés (Formal Report):</strong><br>
+        <strong>Introduction:</strong> The purpose of this report is to evaluate current recycling habits at our school and recommend practical improvements.<br>
+        <strong>Current Findings:</strong> Although awareness of environmental issues has grown, many classrooms still lack clearly labeled recycling bins. As a result, paper and plastic waste are often mixed together.<br>
+        <strong>Recommendations:</strong> First, separate recycling stations should be installed in every hallway. Furthermore, student workshops could be organized to promote daily sustainable habits. In conclusion, these measures would significantly reduce campus waste.`,
+        },
+      };
+
+      function selectWritingTask(taskKey) {
+        currentWritingTask = taskKey;
+        const t = writingTasks[taskKey];
+        document.getElementById("btn-prompt-opinion").className =
+          `btn ${taskKey === "opinion" ? "btn-primary" : "btn-outline"}`;
+        document.getElementById("btn-prompt-report").className =
+          `btn ${taskKey === "report" ? "btn-primary" : "btn-outline"}`;
+
+        document.getElementById("writing-prompt-display").innerHTML = `
+        <strong style="color:var(--primary-dark); display:block; margin-bottom:4px;">${t.title}</strong>
+        <span style="font-size:0.93rem;">${t.prompt}</span>
+      `;
+        document.getElementById("writing-feedback").className = "feedback-box";
+        document.getElementById("writing-model").className =
+          "feedback-box good";
+        document.getElementById("writing-model").innerHTML = t.model;
+      }
+
+      function insertConnector(text) {
+        const area = document.getElementById("writing-input");
+        const start = area.selectionStart;
+        const end = area.selectionEnd;
+        const current = area.value;
+        area.value =
+          current.substring(0, start) + text + current.substring(end);
+        area.focus();
+        area.selectionStart = area.selectionEnd = start + text.length;
+        updateWordCount();
+      }
+
+      function updateWordCount() {
+        const text = document.getElementById("writing-input").value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        document.getElementById("word-count").textContent = words;
+      }
+
+      function evaluateWriting() {
+        const raw = document.getElementById("writing-input").value.trim();
+        const fb = document.getElementById("writing-feedback");
+
+        if (!raw) {
+          fb.className = "feedback-box show warn";
+          fb.innerHTML =
+            "⚠️ Por favor escribe primero tu párrafo o reporte en inglés para que el tutor pueda revisarlo.";
+          return;
+        }
+
+        const lower = raw.toLowerCase();
+        const words = raw.split(/\s+/);
+        const wordCount = words.length;
+        const sentences = raw
+          .split(/[.!?]+/)
+          .filter((s) => s.trim().length > 3);
+
+        const connectorsList = [
+          "in my opinion",
+          "furthermore",
+          "moreover",
+          "however",
+          "on the other hand",
+          "as a result",
+          "therefore",
+          "for instance",
+          "for example",
+          "in conclusion",
+          "first",
+          "second",
+          "finally",
+          "purpose",
+          "recommend",
+        ];
+        const foundConnectors = connectorsList.filter((c) => lower.includes(c));
+
+        const grammarMarkers = [
+          "would",
+          "could",
+          "should",
+          "must",
+          "might",
+          "if ",
+          "have been",
+          "has been",
+          "are installed",
+          "be improved",
+          "which",
+          "who",
+          "that",
+        ];
+        const foundGrammar = grammarMarkers.filter((g) => lower.includes(g));
+
+        const taskKeywords = writingTasks[currentWritingTask].keywords;
+        const foundVocab = taskKeywords.filter((k) => lower.includes(k));
+
+        const checkLength = wordCount >= 65;
+        const checkSentences = sentences.length >= 3;
+        const checkConnectors = foundConnectors.length >= 2;
+        const checkGrammar = foundGrammar.length >= 1;
+        const checkVocab = foundVocab.length >= 2;
+
+        const checksPassed = [
+          checkLength,
+          checkSentences,
+          checkConnectors,
+          checkGrammar,
+          checkVocab,
+        ].filter(Boolean).length;
+
+        if (checksPassed >= 4) {
+          addPoints(`writing-${currentWritingTask}`, 30);
+        }
+
+        fb.className = `feedback-box show ${checksPassed >= 4 ? "good" : "warn"}`;
+        fb.innerHTML = `
+        <strong>🎓 Evaluación del Tutor (${checksPassed}/5 Criterios Cumplidos):</strong>
+        <div class="rubric-checklist">
+          <div class="rubric-pill ${checkLength ? "pass" : "miss"}">
+            ${checkLength ? "✅" : "⚠️"} Extensión: ${wordCount} palabras ${checkLength ? "(¡Excelente desarrollo!)" : "(Intenta llegar a 70+ palabras)"}
+          </div>
+          <div class="rubric-pill ${checkSentences ? "pass" : "miss"}">
+            ${checkSentences ? "✅" : "⚠️"} Estructura: ${sentences.length} oraciones completas ${checkSentences ? "(Bien organizado)" : "(Agrega más oraciones de apoyo)"}
+          </div>
+          <div class="rubric-pill ${checkConnectors ? "pass" : "miss"}">
+            ${checkConnectors ? "✅" : "⚠️"} Conectores: ${foundConnectors.length > 0 ? foundConnectors.join(", ") : "Aún no detectados (usa Furthermore, In conclusion...)"}
+          </div>
+          <div class="rubric-pill ${checkGrammar ? "pass" : "miss"}">
+            ${checkGrammar ? "✅" : "⚠️"} Gramática del Examen: ${foundGrammar.length > 0 ? "¡Buen uso de modales, condicionales o cláusulas!" : "Intenta incluir cláusulas con if, modales (should/would) o voz pasiva."}
+          </div>
+          <div class="rubric-pill ${checkVocab ? "pass" : "miss"}">
+            ${checkVocab ? "✅" : "⚠️"} Vocabulario del Tema: ${foundVocab.length > 0 ? foundVocab.join(", ") : "Incluye más vocabulario clave del tema."}
+          </div>
+        </div>
+        <p style="margin-top:12px; font-size:0.9rem;">
+          <strong>💡 Consejo:</strong> ${
+            checksPassed === 5
+              ? "¡Trabajo sobresaliente! Tu texto en inglés es coherente, está bien conectado y utiliza gramática de nivel de examen."
+              : 'Revisa los recuadros en rojo arriba y haz clic en "Ver Ejemplo Modelo" para comparar tu redacción con una respuesta ideal.'
+          }
+        </p>
+      `;
+      }
+
+      function toggleModelAnswer() {
+        const m = document.getElementById("writing-model");
+        m.classList.toggle("show");
+      }
+
+      function clearWriting() {
+        document.getElementById("writing-input").value = "";
+        updateWordCount();
+        document.getElementById("writing-feedback").className = "feedback-box";
+      }
+
+      /* ================= BANNERS ROTATIVOS RESPONSIVOS ================= */
+      const promoImages = [
+        "LAL.jpg",
+        "clases_manejo.jpg",
+        "clases_espanol.jpg",
+        "impresiones_domicilio.jpg",
+        "vehiculo_dekra.jpg",
+        "Aprende.jpg",
+        "Ejercicios_linea.png",
+        "necesita_pagina_web.png",
+        "recuperamos.jpg",
+      ];
+      let promoIdx = 0;
+
+      function handlePromoError(img) {
+        img.style.display = "none";
+        document.getElementById("promo-fallback-text").style.display = "block";
+      }
+
+      setInterval(() => {
+        const img = document.getElementById("promo-img");
+        if (!img) return;
+        promoIdx = (promoIdx + 1) % promoImages.length;
+        img.style.opacity = "0.25";
+        setTimeout(() => {
+          img.style.display = "block";
+          document.getElementById("promo-fallback-text").style.display = "none";
+          img.src = promoImages[promoIdx];
+          img.style.opacity = "1";
+        }, 200);
+      }, 4500);
+
+      /* ================= INICIALIZAR APLICACIÓN ================= */
+      initCloze();
+      renderMCQs(false);
+      selectWritingTask("opinion");
+    </script>
+  </body>
+</html>
